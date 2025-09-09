@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body {
+  margin: 0;
+  background-color: #eef2f7; /* Fondo suave para toda la página */
+}
+
+.container {
+  font-family: 'Inter', sans-serif;
+  max-width: 850px; /* Aumentado ligeramente para más espacio */
+  margin: 30px auto; /* Más margen superior/inferior */
+  padding: 30px;
+  background-color: #ffffff; /* Fondo blanco para el contenedor principal */
+  border-radius: 15px; /* Bordes más redondeados */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50; /* Color de título más oscuro */
+  margin-bottom: 30px;
+  font-size: 2.5em; /* Título más grande */
+  font-weight: 700; /* Más negrita */
+}
+
+h2 {
+  text-align: center;
+  color: #34495e; /* Subtítulo ligeramente más claro */
+  margin-bottom: 25px;
+  font-size: 1.8em;
+  font-weight: 600;
+  border-bottom: 1px solid #eee; /* Línea divisoria */
+  padding-bottom: 10px;
+}
+
+.tarea-form-card, .tarea-list-card {
+  background-color: #fdfdfd; /* Fondo casi blanco para las tarjetas */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Sombra suave */
+  margin-bottom: 40px; /* Más espacio entre tarjetas */
+  border: 1px solid #e0e0e0; /* Borde sutil */
+}
+
+.form-group {
+  margin-bottom: 20px; /* Más espacio entre grupos de formulario */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600; /* Más negrita */
+  color: #4a4a4a;
+  font-size: 1.1em;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  width: calc(100% - 24px); /* Ajuste de padding */
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: #f8f8f8;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #3498db; /* Azul más vibrante al enfocar */
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* Sombra de enfoque azul */
+  outline: none;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px; /* Altura mínima para el textarea */
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin-top: 25px;
+  margin-bottom: 20px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 20px; /* Tamaño fijo para el checkbox */
+  height: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+  accent-color: #3498db; /* Color del checkbox (funciona en navegadores modernos) */
+}
+
+.checkbox-group label {
+  font-size: 1.1em;
+  font-weight: 400;
+  color: #4a4a4a;
+  cursor: pointer;
+}
+
+.error-message {
+  color: #e74c3c; /* Rojo de error más suave */
+  font-size: 0.9em;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px; /* Más espacio entre botones */
+  margin-top: 30px;
+}
+
+.form-actions button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-actions button[type="submit"] {
+  background-color: #3498db; /* Azul principal */
+  color: white;
+}
+
+.form-actions button[type="submit"]:hover:not(:disabled) {
+  background-color: #2980b9; /* Azul más oscuro al pasar el ratón */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.form-actions button[type="submit"]:disabled {
+  background-color: #bdc3c7; /* Gris claro para deshabilitado */
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.form-actions button[type="button"] {
+  background-color: #95a5a6; /* Gris para cancelar */
+  color: white;
+}
+
+.form-actions button[type="button"]:hover {
+  background-color: #7f8c8d; /* Gris más oscuro al pasar el ratón */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tarea-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tarea-item {
+  display: flex;
+  flex-direction: column; /* Cambiado a columna para mejor responsividad */
+  background-color: #ecf0f1; /* Fondo suave para cada ítem */
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarea-item:hover {
+  transform: translateY(-5px); /* Efecto de elevación al pasar el ratón */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tarea-details {
+  flex-grow: 1; /* Permite que los detalles ocupen el espacio disponible */
+  margin-bottom: 15px; /* Espacio entre detalles y acciones en móvil */
+}
+
+.tarea-details h3 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  font-size: 1.4em;
+  font-weight: 600;
+  text-align: left; /* Alineación a la izquierda */
+}
+
+.tarea-details p {
+  margin: 0 0 5px 0;
+  color: #555;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.tarea-actions {
+  display: flex;
+  flex-wrap: wrap; /* Permite que los botones se envuelvan en líneas nuevas */
+  gap: 10px; /* Espacio entre botones */
+  justify-content: flex-end; /* Alinea los botones a la derecha */
+  width: 100%; /* Ocupa todo el ancho disponible */
+}
+
+.tarea-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95em;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-status-button {
+  background-color: #27ae60; /* Verde para completado */
+  color: white;
+}
+
+.toggle-status-button:hover {
+  background-color: #229954;
+  transform: translateY(-1px);
+}
+
+.edit-button {
+  background-color: #f39c12; /* Naranja para editar */
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: #e67e22;
+  transform: translateY(-1px);
+}
+
+.delete-button {
+  background-color: #e74c3c; /* Rojo para eliminar */
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+}
+
+.status-completed {
+  color: #27ae60; /* Verde */
+  font-weight: 700;
+}
+
+.status-pending {
+  color: #f39c12; /* Naranja */
+  font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (min-width: 601px) {
+  .tarea-item {
+    flex-direction: row; /* Vuelve a fila en pantallas más grandes */
+    align-items: center;
+  }
+
+  .tarea-details {
+    margin-bottom: 0;
+    margin-right: 20px; /* Espacio entre detalles y acciones */
+  }
+
+  .tarea-actions {
+    width: auto; /* Ancho automático para los botones */
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  .form-actions {
+    flex-direction: column; /* Botones apilados en pantallas muy pequeñas */
+    gap: 10px;
+  }
+
+  .form-actions button {
+    width: 100%; /* Ocupan todo el ancho */
+  }
+
+  .tarea-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

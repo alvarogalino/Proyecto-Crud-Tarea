@@ -1,0 +1,62 @@
+<div class="container">
+  <h1>Gestión de Tareas</h1>
+
+  <!-- Formulario para crear/editar tareas -->
+  <div class="tarea-form-card">
+    <h2>{{ editingTarea ? 'Editar Tarea' : 'Crear Nueva Tarea' }}</h2>
+    <form [formGroup]="tareasForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="titulo">Titulo:</label>
+        <input id="titulo" type="text" formControlName="titulo" placeholder="Titulo de la Tarea">
+        <div *ngIf="tareasForm.get('titulo')?.invalid && tareasForm.get('titulo')?.touched" class="error-message">
+          El titulo es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Descripción:</label>
+        <textarea id="description" formControlName="description" placeholder="Descripción de la tarea"></textarea>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input id="completada" type="checkbox" formControlName="completada">
+        <label for="completada">Completada</label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="!tareasForm.valid">
+          {{ editingTarea ? 'Actualizar' : 'Crear' }} Tarea
+        </button>
+        <button type="button" (click)="resetForm()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Lista de productos -->
+  <div class="tarea-list-card">
+    <h2>Lista de Tareas</h2>
+    <div *ngIf="tareas.length === 0">
+      <p>No hay tareas registradas. ¡Crea una!</p>
+    </div>
+    <ul class="tarea-list">
+      <li *ngFor="let tarea of tareas" class="tarea-item">
+        <div class="tarea-details">
+          <h3>{{ tarea.titulo }}</h3>
+          <p>{{ tarea.descripcion }}</p>
+          <p>Estado:
+            <span [ngClass]="{'status-completed': tarea.completada , 'status-pending': !tarea.completada}">
+              {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+            </span>
+          </p>
+        </div>
+        <div class="tarea-actions">
+          <button class="toggle-status-button" (click)="toggleCompletada(tarea)">
+            {{ tarea.completada ? 'Marcar Pendiente' : 'Marcar Completada' }}
+          </button>
+          <button class="edit-button" (click)="editTarea(tarea)">Editar</button>
+          <button class="delete-button" (click)="deleteTarea(tarea.id)">Eliminar</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

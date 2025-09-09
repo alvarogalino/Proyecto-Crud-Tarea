@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\TareasApp.Backend.props" />
+</Project>
